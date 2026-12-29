@@ -44,7 +44,7 @@ function AboutPage() {
           </p>
           <p>
             That perspective shapes everything we do at KamTech. We bring the same engineering rigor
-            we apply at Isabel — Belgium's multibanking backbone — to every engagement, whether
+            we applied at Isabel — Belgium's multibanking backbone — to every engagement, whether
             you're scaling a payment platform, modernizing a legacy estate, or shipping your first
             production API.
           </p>

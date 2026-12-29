@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Copy, Download, Mail, MapPin, Phone, Send } from "lucide-react";
+import { Copy, Mail, MapPin, Phone, Send } from "lucide-react";
 import { useState, type FormEvent, type MouseEvent } from "react";
 import { SiteShell } from "@/components/site/SiteShell";
 import { PageHero } from "@/components/site/PageHero";
@@ -152,22 +152,6 @@ function ContactPage() {
           <InfoCard icon={MapPin} label="Office">
             {site.location}
           </InfoCard>
-
-          <div className="rounded-xl border border-dashed border-border bg-surface/40 p-6">
-            <h3 className="font-semibold text-foreground">Company profile</h3>
-            <p className="mt-1 text-sm text-muted-foreground">
-              A short PDF overview of KamTech Solutions, our services and recent engagements.
-            </p>
-            <button
-              type="button"
-              disabled
-              title="Coming soon"
-              className="mt-4 inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2 text-sm font-medium text-muted-foreground"
-            >
-              <Download className="h-4 w-4" />
-              Download PDF · coming soon
-            </button>
-          </div>
         </aside>
       </section>
     </SiteShell>
