@@ -1,7 +1,8 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Compass, Heart, Target } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { Compass, Heart, Target } from "lucide-react";
 import { SiteShell } from "@/components/site/SiteShell";
 import { PageHero } from "@/components/site/PageHero";
+import { NextStop } from "@/components/site/NextStop";
 import { languages, certifications } from "@/data/skills";
 import { site } from "@/data/site";
 
@@ -28,14 +29,13 @@ function AboutPage() {
   return (
     <SiteShell>
       <PageHero
-        eyebrow="About"
         title={<>A small consultancy with an enterprise spine.</>}
         subtitle="KamTech Solutions is an independent IT consultancy based in Brussels. We partner with companies that need senior engineering minds embedded in their teams — not contractors, not body shops."
       />
 
-      <section className="container-page grid gap-12 py-16 lg:grid-cols-[2fr_1fr]">
-        <div className="space-y-6 text-base leading-relaxed text-muted-foreground">
-          <p>
+      <section className="container-page grid gap-12 py-16 md:py-24 lg:grid-cols-[2fr_1fr]">
+        <div className="space-y-6 text-base leading-relaxed text-muted-foreground md:text-lg">
+          <p className="font-display text-2xl leading-snug text-foreground md:text-3xl">
             The studio was founded on a simple belief: most enterprise software pain doesn't come
             from missing frameworks — it comes from missing judgment. Over {site.yearsExperience}+
             years building platforms in banking, AI/ML, search, and high-volume data systems, we've
@@ -71,7 +71,7 @@ function AboutPage() {
                 body: "We optimize for the next 5 years, not the next sprint.",
               },
             ].map((v) => (
-              <div key={v.title} className="rounded-xl border border-border bg-card p-5">
+              <div key={v.title} className="border-t-2 border-foreground pt-5">
                 <v.icon className="h-5 w-5 text-primary" />
                 <h3 className="mt-3 text-sm font-semibold text-foreground">{v.title}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">{v.body}</p>
@@ -80,9 +80,9 @@ function AboutPage() {
           </div>
         </div>
 
-        <aside className="space-y-6">
-          <div className="rounded-xl border border-border bg-card p-6">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-primary">Founder</h3>
+        <aside className="space-y-10">
+          <div className="border-t-2 border-foreground pt-5">
+            <h3 className="font-semibold text-primary">Founder</h3>
             <p className="mt-3 font-display text-lg font-semibold text-foreground">Uzair Kamal</p>
             <p className="mt-1 text-sm text-muted-foreground">
               Senior Software Engineer · Brussels
@@ -93,10 +93,8 @@ function AboutPage() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-border bg-card p-6">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-primary">
-              Languages
-            </h3>
+          <div className="border-t-2 border-foreground pt-5">
+            <h3 className="font-semibold text-primary">Languages</h3>
             <ul className="mt-4 space-y-2 text-sm">
               {languages.map((l) => (
                 <li key={l.name} className="flex justify-between gap-3">
@@ -107,10 +105,8 @@ function AboutPage() {
             </ul>
           </div>
 
-          <div className="rounded-xl border border-border bg-card p-6">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-primary">
-              Recent training
-            </h3>
+          <div className="border-t-2 border-foreground pt-5">
+            <h3 className="font-semibold text-primary">Recent training</h3>
             <ul className="mt-4 space-y-3 text-sm">
               {certifications.map((c) => (
                 <li key={c.name}>
@@ -125,14 +121,7 @@ function AboutPage() {
         </aside>
       </section>
 
-      <section className="container-page pb-20">
-        <Link
-          to="/contact"
-          className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-elegant hover:-translate-y-0.5 hover:transition-transform"
-        >
-          Work with KamTech <ArrowRight className="h-4 w-4" />
-        </Link>
-      </section>
+      <NextStop />
     </SiteShell>
   );
 }

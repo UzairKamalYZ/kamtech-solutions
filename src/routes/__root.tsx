@@ -13,26 +13,40 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ChatLauncher } from "../components/ChatLauncher";
+import { SiteShell } from "../components/site/SiteShell";
+import { THEME_KEY } from "../components/site/ThemeToggle";
+
+// Runs before first paint so a saved dark theme never flashes light.
+const restoreTheme = `try{if(localStorage.getItem("${THEME_KEY}")==="dark")document.documentElement.classList.add("dark")}catch{}`;
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+    <SiteShell>
+      <section className="container-page py-24 md:py-36">
+        <svg viewBox="0 0 600 40" className="mb-10 w-full max-w-xl" aria-hidden>
+          <path d="M0 20H470" stroke="var(--line-java)" strokeWidth={10} />
+          <path d="M490 20H600" stroke="var(--border)" strokeWidth={10} strokeDasharray="12 10" />
+          <circle
+            cx={470}
+            cy={20}
+            r={14}
+            fill="var(--background)"
+            stroke="var(--foreground)"
+            strokeWidth={6}
+          />
+        </svg>
+        <h1 className="text-5xl font-semibold md:text-7xl">End of the line.</h1>
+        <p className="mt-5 max-w-md text-lg text-muted-foreground">
+          There is no page at this address. It may have moved, or the link may be mistyped.
         </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
-      </div>
-    </div>
+        <Link
+          to="/"
+          className="mt-8 inline-flex min-h-12 items-center rounded-md bg-primary px-6 font-semibold text-primary-foreground"
+        >
+          Back to the home page
+        </Link>
+      </section>
+    </SiteShell>
   );
 }
 
@@ -96,19 +110,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: "KamTech Solutions" },
       {
-        name: "description",
-        content:
-          "KamTech Portfolio showcases IT freelance services, projects, skills, and interests.",
-      },
-      {
-        property: "og:description",
-        content:
-          "KamTech Portfolio showcases IT freelance services, projects, skills, and interests.",
-      },
-      {
         name: "twitter:description",
         content:
-          "KamTech Portfolio showcases IT freelance services, projects, skills, and interests.",
+          "Brussels-based IT consultancy specializing in enterprise Java, cloud platforms, and data/AI engineering.",
       },
       {
         property: "og:image",
@@ -137,8 +141,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: restoreTheme }} />
         <HeadContent />
       </head>
       <body>

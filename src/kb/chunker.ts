@@ -2,7 +2,8 @@ import type { Chunk } from "./types";
 import { clean, sentences, slugify } from "./text";
 
 const HEADINGS = new Set(["H1", "H2", "H3"]);
-const BLOCK_SKIP = "nav,header,footer,script,style,noscript,svg,form,[data-chat-widget]";
+const BLOCK_SKIP =
+  "nav,header,footer,script,style,noscript,svg,form,[data-chat-widget],[data-decorative]";
 
 /** Text of an element with spaces between child elements. */
 export function textOf(el: Node): string {

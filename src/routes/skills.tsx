@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteShell } from "@/components/site/SiteShell";
 import { PageHero } from "@/components/site/PageHero";
+import { NextStop } from "@/components/site/NextStop";
 import { skillGroups, certifications } from "@/data/skills";
 
 export const Route = createFileRoute("/skills")({
@@ -26,57 +27,46 @@ function SkillsPage() {
   return (
     <SiteShell>
       <PageHero
-        eyebrow="Skills & stack"
         title={<>The tools behind the work.</>}
         subtitle="Production-tested across banking, mobility, search, and enterprise platforms. Grouped by what they actually do, not by buzzwords."
       />
 
-      <section className="container-page py-16">
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <section className="container-page py-14 md:py-20">
+        <dl className="border-t-2 border-foreground">
           {skillGroups.map((g) => (
             <div
               key={g.title}
-              className="rounded-xl border border-border bg-card p-6 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lift"
+              className="grid gap-x-10 gap-y-2 border-b border-border py-7 md:grid-cols-[1fr_2.4fr]"
             >
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-primary">
-                {g.title}
-              </h2>
-              <div className="mt-4 flex flex-wrap gap-2">
+              <dt>
+                <h2 className="text-lg font-semibold">{g.title}</h2>
+              </dt>
+              <dd className="flex flex-wrap gap-x-6 gap-y-1 font-display text-lg text-muted-foreground md:text-2xl">
                 {g.skills.map((s) => (
-                  <span
-                    key={s}
-                    className="rounded-md border border-border bg-surface px-2.5 py-1 text-xs text-surface-foreground"
-                  >
+                  <span key={s} className="transition-colors hover:text-primary">
                     {s}
                   </span>
                 ))}
-              </div>
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
 
-        <div className="mt-16">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-primary">
-            Certifications & training
-          </h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
+        <div id="training" className="mt-20 scroll-mt-24">
+          <h2 className="text-3xl font-semibold">Certifications & training</h2>
+          <div className="mt-8 grid gap-8 md:grid-cols-2">
             {certifications.map((c) => (
-              <div
-                key={c.name}
-                className="flex items-start justify-between gap-4 rounded-xl border border-border bg-card p-5"
-              >
-                <div>
-                  <h3 className="font-semibold text-foreground">{c.name}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{c.issuer}</p>
-                </div>
-                <span className="shrink-0 rounded-md bg-surface px-2 py-1 text-xs text-surface-foreground">
-                  {c.period}
-                </span>
+              <div key={c.name} className="border-t-4 border-primary pt-5">
+                <h3 className="text-xl font-semibold">{c.name}</h3>
+                <p className="mt-2 text-muted-foreground">
+                  {c.issuer}, {c.period}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
+      <NextStop />
     </SiteShell>
   );
 }

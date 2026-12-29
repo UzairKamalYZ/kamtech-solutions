@@ -5,8 +5,8 @@ import { nav, site } from "@/data/site";
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-border/60 bg-surface/40">
-      <div className="container-page grid gap-10 py-14 md:grid-cols-4">
+    <footer className="border-t border-border">
+      <div className="container-page grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
         <div className="md:col-span-2">
           <Logo />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">

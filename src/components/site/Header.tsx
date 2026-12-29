@@ -2,13 +2,14 @@ import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 import { nav } from "@/data/site";
 
 export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-border bg-background">
       <div className="container-page flex h-16 items-center justify-between">
         <Logo />
 
@@ -17,30 +18,34 @@ export function Header() {
             <Link
               key={item.to}
               to={item.to}
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
+              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface hover:text-foreground aria-[current=page]:text-foreground"
               activeOptions={{ exact: item.to === "/" }}
-              activeProps={{ className: "text-foreground bg-surface" }}
+              activeProps={{ className: "bg-surface" }}
             >
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <Link
-          to="/contact"
-          className="hidden rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-elegant transition-transform hover:-translate-y-0.5 md:inline-flex"
-        >
-          Start a project
-        </Link>
+        <div className="flex items-center gap-1">
+          <ThemeToggle />
+          <Link
+            to="/contact"
+            className="hidden rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-elegant transition-transform hover:-translate-y-0.5 lg:inline-flex"
+          >
+            Start a project
+          </Link>
 
-        <button
-          type="button"
-          aria-label="Toggle menu"
-          onClick={() => setOpen((o) => !o)}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-md text-foreground md:hidden"
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+          <button
+            type="button"
+            aria-label="Toggle menu"
+            aria-expanded={open}
+            onClick={() => setOpen((o) => !o)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md text-foreground md:hidden"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {open && (
@@ -51,9 +56,9 @@ export function Header() {
                 key={item.to}
                 to={item.to}
                 onClick={() => setOpen(false)}
-                className="rounded-md px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-surface hover:text-foreground"
+                className="rounded-md px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-surface hover:text-foreground aria-[current=page]:text-foreground"
                 activeOptions={{ exact: item.to === "/" }}
-                activeProps={{ className: "text-foreground bg-surface" }}
+                activeProps={{ className: "bg-surface" }}
               >
                 {item.label}
               </Link>
